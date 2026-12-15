@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventure Retail DEV — OBM 品牌转卖加速 | dev.adventureretail.com</title>
+<meta name="description" content="Adventure Retail（OBM 品牌转卖加速）：品牌资料 → 渠道招商 Sell-On → 美国 Top 10 平台运营 Agent → 多渠道增长。原生自研 Agent 底座、平台运营官、Sell-On、AI ERP、AI 客服、供应商门户、品牌案例 MOOKA。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070C'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='bold' font-size='17' fill='%23F97316' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070C; --bg2:#0A0C13; --panel:#0C0E16;
+  --txt:#F3F5F9; --sub:#A8B0BF; --dim:#667085;
+  --orange:#F97316; --orange2:#FB923C; --green:#34D399;
+  --grad:linear-gradient(135deg,#F97316,#FB923C);
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --font-en:'Space Grotesk',sans-serif; --font-cn:'Noto Sans SC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--font-cn);line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(249,115,22,.35);color:#fff}
+a{color:inherit;text-decoration:none}
+.en{font-family:var(--font-en)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(6,7,12,.85);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.logo{font-family:var(--font-en);font-weight:700;font-size:15px;letter-spacing:.08em}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:26px;font-size:14px;color:var(--sub)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:#fff}
+@media(max-width:640px){.nav-links a:not(.keep){display:none}}
+
+.hero{position:relative;min-height:88svh;display:grid;align-items:end;padding:140px 5vw 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dark%20moody%20abstract%20technology%20background%2C%20deep%20black%20navy%20with%20glowing%20orange%20light%20network%20nodes%20and%20data%20streams%2C%20futuristic%20industrial%20atmosphere%2C%20cinematic%20lighting%2C%20high%20detail%2C%20no%20text&image_size=landscape_16_9') center/cover no-repeat}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,12,.55) 0%,rgba(6,7,12,.35) 40%,rgba(6,7,12,.92) 100%)}
+.hero-inner{position:relative;max-width:900px}
+.kicker{font-family:var(--font-en);font-size:13px;letter-spacing:.28em;color:var(--orange2);text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,6vw,66px);font-weight:700;line-height:1.15;letter-spacing:.01em}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .tag-cn{font-size:clamp(16px,2vw,20px);color:var(--sub);margin-top:22px}
+.hero .tag-en{font-family:var(--font-en);font-size:14px;color:var(--dim);margin-top:8px;letter-spacing:.02em}
+.cta-row{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .25s,box-shadow .25s,border-color .25s,color .25s;cursor:pointer}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 32px rgba(249,115,22,.28)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 42px rgba(249,115,22,.42)}
+.btn.ghost{border:1px solid var(--line2);color:var(--sub)}
+.btn.ghost:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.btn .arrow{font-family:var(--font-en)}
+
+main{max-width:1080px;margin:0 auto;padding:0 5vw}
+section{padding:88px 0}
+.sec-eyebrow{font-family:var(--font-en);font-size:12px;letter-spacing:.26em;color:var(--orange2);text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-size:clamp(26px,3.6vw,40px);font-weight:700;line-height:1.25}
+.sec-title .sub-en{display:block;font-family:var(--font-en);font-size:15px;font-weight:400;color:var(--dim);margin-top:10px;letter-spacing:.02em}
+hr.sep{border:0;border-top:1px solid var(--line);max-width:1080px;margin:0 auto}
+
+.chip{font-family:var(--font-en);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.chip.soon{border-color:rgba(249,115,22,.4);color:var(--orange2)}
+.chip.ok{border-color:rgba(52,211,153,.4);color:var(--green)}
+.chip.dev{border-color:rgba(251,146,60,.45);color:var(--orange2)}
+
+.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:36px}
+.biz-grid>div{padding:24px 0;border-top:1px solid var(--line)}
+.biz-grid h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.biz-grid h3 .idx{font-family:var(--font-en);color:var(--orange);font-size:13px;margin-right:10px}
+.biz-grid p{font-size:14px;color:var(--sub)}
+.biz-ref{font-size:12.5px;color:var(--dim);margin-top:26px}
+@media(max-width:760px){.biz-grid{grid-template-columns:1fr}}
+
+.flag{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;flex-wrap:wrap}
+.flag-info{flex:1 1 460px}
+.flag-meta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.stack{font-family:var(--font-en);font-size:13px;color:var(--dim);margin-top:18px;letter-spacing:.04em}
+.stack b{color:var(--sub);font-weight:500}
+.flag p.desc{font-size:16px;color:var(--sub);margin-top:26px;max-width:640px}
+.flag p.desc b{color:var(--orange2);font-weight:600}
+.flag-feats{list-style:none;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.flag-feats li{padding:18px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--sub)}
+.flag-feats li b{display:block;color:var(--txt);font-weight:600;font-size:15.5px;margin-bottom:4px}
+.flag-feats li b i{font-style:normal;font-family:var(--font-en);color:var(--orange);font-size:12.5px;margin-right:9px}
+.flag-side{flex:0 0 300px;border:1px solid var(--line2);border-radius:18px;padding:26px 28px;background:var(--panel)}
+.flag-side .dl-row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;color:var(--sub);border-bottom:1px solid var(--line)}
+.flag-side .dl-row:last-of-type{border-bottom:0}
+.flag-side .dl-row b{color:var(--txt);font-weight:500}
+.flag-side .btn{width:100%;justify-content:center;margin-top:18px}
+.flag-side .note{font-size:12px;color:var(--dim);text-align:center;margin-top:12px}
+@media(max-width:860px){.flag-feats{grid-template-columns:1fr}.flag-side{flex:1 1 100%}}
+
+.prod-list{margin-top:20px}
+.prod-item{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prod-item:first-child{border-top:1px solid var(--line)}
+.prod-item h3{font-size:19px;font-weight:600}
+.prod-item h3 .en-name{font-family:var(--font-en);font-size:13px;color:var(--dim);margin-left:12px;font-weight:400}
+.prod-item p{font-size:14px;color:var(--sub);margin-top:6px;max-width:660px}
+.prod-item p a{color:var(--orange2)}
+.prod-item p a:hover{text-decoration:underline}
+.prod-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gh-link{font-family:var(--font-en);font-size:13px;color:var(--sub);display:inline-flex;align-items:center;gap:7px;transition:color .2s}
+.gh-link:hover{color:#fff}
+.gh-link svg{width:16px;height:16px;fill:currentColor}
+.btn.sm{padding:9px 18px;font-size:13px}
+
+.plat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.plat{border:1px solid var(--line2);border-radius:14px;padding:16px 16px;background:var(--panel);transition:border-color .2s,transform .2s}
+.plat:hover{border-color:rgba(249,115,22,.5);transform:translateY(-2px)}
+.plat b{display:block;font-size:14.5px;font-weight:600}
+.plat span{font-family:var(--font-en);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.plat .tag{display:inline-block;margin-top:8px;font-size:11px;color:var(--orange2);font-family:var(--font-en);text-transform:none;letter-spacing:0}
+@media(max-width:900px){.plat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.plat-grid{grid-template-columns:repeat(2,1fr)}}
+
+.case{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap;margin-top:26px}
+.case-info{flex:1 1 460px}
+.case-info h3{font-size:22px;font-weight:600}
+.case-info .en-name{font-family:var(--font-en);font-size:13px;color:var(--dim);margin-left:10px;font-weight:400}
+.case-info p{font-size:14.5px;color:var(--sub);margin-top:12px}
+.case-info ul{list-style:none;margin-top:16px;font-size:14px;color:var(--sub)}
+.case-info li{padding:8px 0;border-top:1px solid var(--line)}
+.case-side{flex:0 0 300px;border:1px solid var(--line2);border-radius:18px;padding:22px 26px;background:var(--panel)}
+.case-side .dl-row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;color:var(--sub);border-bottom:1px solid var(--line)}
+.case-side .dl-row b{color:var(--txt);font-weight:500}
+.case-side .btn{width:100%;justify-content:center}
+.case-side .note{font-size:12px;color:var(--dim);text-align:center;margin-top:12px}
+
+.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:36px}
+.custom-grid>div{padding:24px 0;border-top:1px solid var(--line)}
+.custom-grid h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.custom-grid h3 .idx{font-family:var(--font-en);color:var(--orange);font-size:13px;margin-right:10px}
+.custom-grid p{font-size:14px;color:var(--sub)}
+@media(max-width:760px){.custom-grid{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:44px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .f-brand{font-family:var(--font-en);font-weight:700;font-size:14px;letter-spacing:.06em}
+footer .f-brand span{color:var(--orange)}
+footer .f-links{display:flex;gap:26px;font-size:13.5px;color:var(--sub)}
+footer .f-links a:hover{color:#fff}
+footer .f-copy{font-size:12.5px;color:var(--dim);width:100%;text-align:left}
+@media(min-width:760px){footer .f-copy{width:auto;text-align:right}}
+
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-inner>*{opacity:0;animation:rise .9s cubic-bezier(.22,.8,.3,1) forwards}
+.hero-inner>:nth-child(2){animation-delay:.12s}
+.hero-inner>:nth-child(3){animation-delay:.22s}
+.hero-inner>:nth-child(4){animation-delay:.32s}
+.hero-inner>:nth-child(5){animation-delay:.42s}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,.8,.3,1),transform .8s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hero-inner>*,.reveal{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#">ADVENTURE RETAIL<b>.DEV</b></a>
+  <div class="nav-links">
+    <a href="#business">业务</a>
+    <a href="#products">产品</a>
+    <a href="#agents">平台 Agent</a>
+    <a href="#case">案例</a>
+    <a href="https://github.com/Hdhaidong" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <p class="kicker">OBM · Brand Resale Acceleration</p>
+    <h1>Adventure Retail<br><span>OBM 品牌转卖加速</span></h1>
+    <p class="tag-cn">从品牌资料到美国渠道货架：<b>渠道招商 Sell-On</b> → <b>平台运营 Agent</b> → <b>多渠道销售增长</b>。我们做 OBM 品牌转卖加速。</p>
+    <p class="tag-en en">From brand files to US retail shelves — Sell-On onboarding, platform ops agents, multi-channel growth.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#business">查看业务 <span class="arrow">↓</span></a>
+      <a class="btn ghost" href="#products">查看产品 <span class="arrow">↓</span></a>
+      <a class="btn ghost" href="https://github.com/Hdhaidong" target="_blank" rel="noopener">GitHub 源码库 <span class="arrow">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ BUSINESS ============ -->
+<section id="business" class="reveal">
+  <p class="sec-eyebrow">What We Do</p>
+  <h2 class="sec-title">OBM 品牌转卖加速<span class="sub-en en">OBM brand resale acceleration — brand → channel → sales</span></h2>
+  <div class="biz-grid">
+    <div>
+      <h3><span class="idx">01</span>品牌与产品</h3>
+      <p>品牌资料、产品矩阵、认证合规、卖点提炼——输出面向渠道的品牌介绍与上市包（例：MOOKA 空气净化器 → Home Depot 品牌介绍）。</p>
+    </div>
+    <div>
+      <h3><span class="idx">02</span>渠道招商 · Sell-On</h3>
+      <p>300 平台候选清单 + 每平台一个 sell-on skill：线索 intake → 资质预审（自动规则）→ 材料清单 → 招商邮件草稿 → 审核跟踪。本地自动化，SMTP 默认关闭。</p>
+    </div>
+    <div>
+      <h3><span class="idx">03</span>平台运营 Agent</h3>
+      <p>美国 Top 10 平台运营官（见下方）：每个平台 21 模块 SOP——上架/内容/履约/库存/订单/退货/客服/广告/大促/报表。只产出物料，后台操作人工执行。</p>
+    </div>
+    <div>
+      <h3><span class="idx">04</span>多渠道增长</h3>
+      <p>跨渠道经营：广告与促销、价格分析、周报；渠道事实带来源与核验日期。数据与内部运营不对外展示。</p>
+    </div>
+  </div>
+  <p class="biz-ref">行业参考：Spreetail（美国 · 品牌加速与全渠道分销）· 多和梦 · MOOKA（品牌案例）</p>
+</section>
+
+<hr class="sep">
+
+<!-- ============ FLAGSHIP ============ -->
+<section id="flagship" class="reveal">
+  <div class="flag">
+    <div class="flag-info">
+      <p class="sec-eyebrow">Flagship · In Development</p>
+      <h2 class="sec-title">Adventure Commerce Suite
+        <span class="sub-en en">Multi-channel AI ERP · Spring Cloud + LangChain4J</span>
+      </h2>
+      <div class="flag-meta">
+        <span class="chip dev">M1 开发中</span>
+        <span class="chip">Apache 2.0</span>
+        <span class="chip">多渠道商品中台</span>
+      </div>
+      <p class="stack en">STACK — <b>Spring Cloud</b> microservices × <b>LangChain4J</b> AI orchestration × Nacos × Kafka × Docker</p>
+      <p class="desc">AI 原生的多渠道电商中台：一次录入商品，<b>Amazon / Walmart / eBay / Shopify / Temu / TikTok Shop</b> 全渠道发布，库存与价格实时同步；AI 层负责 Listing 生成、智能客服、动态定价与运营日报。</p>
+      <ul class="flag-feats">
+        <li><b><i>01</i>渠道网关</b>插件式适配器，统一商品 / 订单 / 库存模型，新渠道快速接入</li>
+        <li><b><i>02</i>库存中枢</b>多仓库存、选择性推送、FBA MCF，防止超卖</li>
+        <li><b><i>03</i>AI 运营层</b>Listing Copilot · 客服 Agent · 动态定价 · 运营日报</li>
+        <li><b><i>04</i>OBM 品牌加速</b>面向品牌方的多平台上架、招商与增长工作流</li>
+      </ul>
+    </div>
+    <div class="flag-side">
+      <div class="dl-row"><span>状态</span><b>M1 开发中</b></div>
+      <div class="dl-row"><span>许可</span><b>Apache 2.0 · 可商用</b></div>
+      <div class="dl-row"><span>部署</span><b>Docker Compose / 私有化</b></div>
+      <div class="dl-row"><span>模式</span><b>开源 · 私有化 · 定制</b></div>
+      <a class="btn primary" href="products/adventure-commerce-suite.html">查看产品详情 <span class="arrow">→</span></a>
+      <p class="note">数据与内部运营不对外展示</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products" class="reveal">
+  <p class="sec-eyebrow">All Products</p>
+  <h2 class="sec-title">产品目录<span class="sub-en en">Every product we build</span></h2>
+  <div class="prod-list">
+
+    <div class="prod-item">
+      <div>
+        <h3>Adventureretail Agent<span class="en-name en">原生自研 Agent 底座</span></h3>
+        <p>无业务、原生自研的 Agent 标准底座：PI DUA 内核 + TS 内核 + 星轨式面板（panel-next）+ Electron 桌面壳；业务能力经技能包注入。美国 Top 10 平台运营 Agent 均构建于其上。</p>
+      </div>
+      <div class="prod-cta">
+        <a class="btn ghost sm" href="products/adventure-agent-desktop.html">查看产品详情 <span class="arrow">→</span></a>
+        <span class="chip ok">v1.0</span>
+      </div>
+    </div>
+
+    <div class="prod-item">
+      <div>
+        <h3>Sell-On Ops<span class="en-name en">300 平台招商 / 入驻自动化</span></h3>
+        <p>300 平台候选清单 + 每平台一个 sell-on skill；线索 intake → 资质预审（自动规则）→ 材料清单 → 招商邮件草稿 → 审核跟踪；SMTP 开关默认关闭。</p>
+        <p><a href="https://github.com/Hdhaidong/sell-on" target="_blank" rel="noopener">github.com/Hdhaidong/sell-on ↗</a></p>
+      </div>
+      <div class="prod-cta"><span class="chip ok">v0.1 已发布</span></div>
+    </div>
+
+    <div class="prod-item">
+      <div>
+        <h3>平台运营 Agent<span class="en-name en">Platform Ops Agents · 21 modules</span></h3>
+        <p>每个平台一个完整运营 agent（21 模块 SOP）：渠道策略 / 账户 / 集成 / 上架 / 优化 / 内容 / 履约 / 库存 / 订单 / 退货 / 客服 / 卖家支持 / 促销 / 价格 / 广告 / 大促 / 报表。美国 Top 10 见下方平台 Agent 区。</p>
+      </div>
+      <div class="prod-cta"><a class="btn ghost sm" href="#agents">查看平台 Agent <span class="arrow">→</span></a><span class="chip ok">10 平台</span></div>
+    </div>
+
+    <div class="prod-item">
+      <div>
+        <h3>Adventure AI 客服 · B2B 销售版<span class="en-name en">Sales Assistant v1.0</span></h3>
+        <p>7×24 接询盘、客服即销售、多语言、对接 CRM。开源免费、私有化部署，数据与主动权归你。</p>
+      </div>
+      <div class="prod-cta">
+        <a class="gh-link en" href="https://github.com/Hdhaidong/insightmarketplac-agent-repo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <span class="chip ok">v1.0 已发布</span>
+      </div>
+    </div>
+
+    <div class="prod-item">
+      <div>
+        <h3>CrossBridge Supplier Portal<span class="en-name en">供应商协同门户</span></h3>
+        <p>AdventureRetail 业务系统官网与供应商协同入口：资质、报价、订单协同，与库存中枢打通。</p>
+      </div>
+      <div class="prod-cta">
+        <a class="gh-link en" href="https://github.com/Hdhaidong/crossbridge-supplier-portal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <span class="chip">Internal · Vue</span>
+      </div>
+    </div>
+
+    <div class="prod-item">
+      <div>
+        <h3>Adventure Resale<span class="en-name en">零售套利转卖系统</span></h3>
+        <p>折扣货源雷达 → 利润与合规计算 → 转卖清单上架；事件流、审批门控、合规检查闸（GATE-1/2）。内部系统使用。</p>
+      </div>
+      <div class="prod-cta"><span class="chip">Internal</span></div>
+    </div>
+
+    <div class="prod-item">
+      <div>
+        <h3>Adventure Retail CRM<span class="en-name en">for B2B Sales Teams</span></h3>
+        <p>客户关系管理：商机 pipeline、线索管理、跟进提醒、数据报表，与 AI 客服无缝打通。</p>
+      </div>
+      <div class="prod-cta"><span class="chip soon">Coming Soon</span></div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ============ PLATFORM AGENTS ============ -->
+<section id="agents" class="reveal">
+  <p class="sec-eyebrow">US Top 10 · Platform Ops Agents</p>
+  <h2 class="sec-title">美国 Top 10 平台运营 Agent<span class="sub-en en">One complete ops agent per platform — 21-module SOP, public download on GitHub</span></h2>
+  <div class="plat-grid">
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-amazon-ops" target="_blank" rel="noopener"><b>Amazon.com</b><span>Amazon Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-walmart-ops" target="_blank" rel="noopener"><b>Walmart Marketplace</b><span>Walmart Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-target-ops" target="_blank" rel="noopener"><b>Target Plus</b><span>Target Ops</span><br><span class="tag">v0.3 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-homedepot-ops" target="_blank" rel="noopener"><b>Home Depot</b><span>HomeDepot Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-wayfair-ops" target="_blank" rel="noopener"><b>Wayfair</b><span>Wayfair Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-ebay-ops" target="_blank" rel="noopener"><b>eBay.com</b><span>eBay Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-costco-ops" target="_blank" rel="noopener"><b>Costco.com</b><span>Costco Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-tiktok-ops" target="_blank" rel="noopener"><b>TikTok Shop US</b><span>TikTok Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-temu-ops" target="_blank" rel="noopener"><b>Temu</b><span>Temu Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+    <a class="plat" href="https://github.com/Hdhaidong/adventureretail-zoro-ops" target="_blank" rel="noopener"><b>Zoro</b><span>Zoro Ops</span><br><span class="tag">v1.0 · public ↗</span></a>
+  </div>
+  <p class="biz-ref">每个 Agent 含：SKILL（角色/契约/流程/红线）、21 模块 SOP、渠道事实、e2e 样例、可运行分发包（底座 + 已挂载技能）。口径：半自动，后台操作人工执行；渠道事实带来源与核验日期，未核验字段明确标注。</p>
+</section>
+
+<hr class="sep">
+
+<!-- ============ CASE ============ -->
+<section id="case" class="reveal">
+  <p class="sec-eyebrow">Brand Case</p>
+  <h2 class="sec-title">品牌案例 · MOOKA<span class="sub-en en">Brand introduction for The Home Depot</span></h2>
+  <div class="case">
+    <div class="case-info">
+      <h3>MOOKA 空气净化器<span class="en-name en">Home Air Purifiers for American Families</span></h3>
+      <p>面向美国家庭的 H13 三重过滤空气净化器品牌：可水洗预滤 + H13 True HEPA + 活性炭，聚焦宠物家庭与过敏敏感人群；已在 Amazon US 验证，面向 Home Depot 零售渠道。</p>
+      <ul>
+        <li>品牌定位 / 市场洞察 / 品牌哲学（一个理念三条产品线）</li>
+        <li>核心技术与产品矩阵（Good → Better → Best）</li>
+        <li>质量与信任（认证、保修与证明）· 零售合作与路线图</li>
+      </ul>
+    </div>
+    <div class="case-side">
+      <div class="dl-row"><span>渠道</span><b>Home Depot</b></div>
+      <div class="dl-row"><span>品牌</span><b>MOOKA</b></div>
+      <div class="dl-row"><span>来源</span><b>品牌介绍 PPT（用户提供）</b></div>
+      <a class="btn primary" style="margin-top:16px" href="products/mooka-brand-introduction-homedepot.pptx" download>下载品牌介绍 PPT <span class="arrow">↓</span></a>
+      <p class="note">品牌资料仅用于渠道合作展示</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ============ PHILOSOPHY ============ -->
+<section id="custom" class="reveal">
+  <p class="sec-eyebrow">How We Work</p>
+  <h2 class="sec-title">可审计的 AI · 可控的交付<span class="sub-en en">Auditable AI · Controllable delivery</span></h2>
+  <div class="custom-grid">
+    <div>
+      <h3><span class="idx">01</span>数据归你</h3>
+      <p>私有化部署；商品、订单、对话数据留在你的服务器。数据与内部运营不对外展示。</p>
+    </div>
+    <div>
+      <h3><span class="idx">02</span>源码在手</h3>
+      <p>Apache 2.0 / MIT 开源；技能与 Agent 公开可下载，可二次开发。</p>
+    </div>
+    <div>
+      <h3><span class="idx">03</span>AI 原生</h3>
+      <p>运营 Agent 内建在业务流里，不是给旧软件加个聊天框。</p>
+    </div>
+    <div>
+      <h3><span class="idx">04</span>数据纪律</h3>
+      <p>每条事实带来源与核验日期；查不到写「无清单可核对」；未核验项显式标注。</p>
+    </div>
+  </div>
+  <div class="cta-row" style="margin-top:44px">
+    <a class="btn primary" href="https://adventureretail.com" target="_blank" rel="noopener">联系 Adventure Retail <span class="arrow">↗</span></a>
+    <a class="btn ghost" href="https://github.com/Hdhaidong" target="_blank" rel="noopener">GitHub 主页</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="f-brand" href="#">ADVENTURE RETAIL<span>.DEV</span></a>
+  <div class="f-links">
+    <a href="https://adventureretail.com" target="_blank" rel="noopener">adventureretail.com</a>
+    <a href="https://github.com/Hdhaidong" target="_blank" rel="noopener">GitHub</a>
+    <a href="#business">业务</a>
+    <a href="#products">产品</a>
+    <a href="#agents">平台 Agent</a>
+  </div>
+  <p class="f-copy">© 2026 Adventure Retail · dev.adventureretail.com · OBM 品牌转卖加速 · 数据与内部运营不对外展示</p>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',scrollY>24)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

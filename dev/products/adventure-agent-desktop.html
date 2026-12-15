@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventure Agent Desktop — 电商 AI Agent 桌面客户端 | dev.adventureretail.com</title>
+<meta name="description" content="Adventure Agent Desktop：开箱即用的电商 AI Agent 桌面客户端。内置 20 个电商角色（选品/Listing/广告/客服/买手挖掘）、技能知识包（美/加/澳渠道与合规）、审批闸门治理、真实渠道触达（WhatsApp/Telegram）。Windows 下载。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070C'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='bold' font-size='17' fill='%23F97316' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070C; --bg2:#0A0C13; --panel:#0C0E16;
+  --txt:#F3F5F9; --sub:#A8B0BF; --dim:#667085;
+  --orange:#F97316; --orange2:#FB923C; --green:#34D399;
+  --grad:linear-gradient(135deg,#F97316,#FB923C);
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --font-en:'Space Grotesk',sans-serif; --font-cn:'Noto Sans SC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--font-cn);line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(249,115,22,.35);color:#fff}
+a{color:inherit;text-decoration:none}
+.en{font-family:var(--font-en)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:rgba(6,7,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--font-en);font-weight:700;font-size:15px;letter-spacing:.08em}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--sub)}
+.nav-links a:hover{color:#fff}
+.crumb{padding:110px 5vw 0;max-width:1080px;margin:0 auto;font-family:var(--font-en);font-size:13px;color:var(--dim)}
+.crumb a:hover{color:#fff}
+.crumb span{color:var(--orange2)}
+main{max-width:1080px;margin:0 auto;padding:0 5vw 80px}
+h1{font-size:clamp(30px,5vw,48px);font-weight:700;line-height:1.25;margin:18px 0 14px}
+h1 .en{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tagline{font-size:18px;color:var(--sub);max-width:760px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.badge{font-size:12.5px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--sub)}
+.badge b{color:var(--orange2)}
+h2{font-size:26px;margin:56px 0 18px;padding-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:16.5px;margin-bottom:8px}
+.card h3 .en{color:var(--orange2);font-size:12px;margin-right:8px}
+.card p{font-size:14px;color:var(--sub)}
+.dl{background:linear-gradient(135deg,rgba(249,115,22,.12),rgba(52,211,153,.08));border:1px solid rgba(249,115,22,.35);border-radius:16px;padding:30px;margin:26px 0}
+.dl h2{margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--grad);color:#0A0C13;font-weight:700;font-size:16px;padding:14px 30px;border-radius:12px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(249,115,22,.35)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line2);font-weight:500}
+.dl-meta{font-size:13px;color:var(--dim);margin-top:14px}
+.dl-meta code{background:rgba(255,255,255,.06);padding:2px 8px;border-radius:6px;font-size:12px}
+ol.steps{margin:12px 0 0 20px;color:var(--sub);font-size:14px}
+ol.steps li{margin:6px 0}
+.note{font-size:13px;color:var(--dim);border-left:3px solid var(--orange);padding:8px 14px;margin-top:16px;background:rgba(249,115,22,.06);border-radius:0 8px 8px 0}
+footer{border-top:1px solid var(--line);padding:26px 5vw;font-size:13px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">ADVENTURE<b>RETAIL</b> <span style="color:var(--dim);font-size:11px">dev</span></div>
+  <div class="nav-links"><a href="/">首页</a><a href="/products/adventure-commerce-suite.html">Commerce Suite</a><a href="#download" style="color:var(--orange2)">下载客户端</a></div>
+</nav>
+
+<div class="crumb"><a href="/">dev.adventureretail.com</a> / <a href="/">products</a> / <span>agent-desktop</span></div>
+<main>
+  <h1><span class="en">Adventure Agent Desktop</span><br>电商 AI Agent 桌面客户端</h1>
+  <p class="tagline">开箱即用的电商 AI Agent：20 个电商角色 + 技能知识包 + 审批治理 + 真实渠道触达。基于纯 pi-durable 单栈内核（v2.0.0），本地优先，数据自己持有。</p>
+  <div class="badges">
+    <span class="badge">内核 <b>pi-kernel v2.0.0</b></span>
+    <span class="badge">角色 <b>20 个电商域</b></span>
+    <span class="badge">技能包 <b>9 个（美/加/澳）</b></span>
+    <span class="badge">治理 <b>审批闸门 + 审计</b></span>
+    <span class="badge">模型 <b>BYO / ollama 自动探测</b></span>
+  </div>
+
+  <h2>它做什么</h2>
+  <div class="grid">
+    <div class="card"><h3><span class="en">ROLES</span>20 个电商角色</h3><p>选品调研 · 产品分析 · Listing 工程 · 广告优化 · 智能客服 · 买手挖掘 · 供应链 · 合规审查 · 达人内容——每个角色一份声明式模板，人设/工具白名单/自治等级/预算全部可配置。</p></div>
+    <div class="card"><h3><span class="en">SKILLS</span>技能知识包</h3><p>美国/加拿大/澳洲电商运营手册（渠道生死清单、类目合规）、买手池挖掘（3 国 × 6 格）、螺丝供应商输电塔试点、小红书发布——全部本地可搜索可阅读。</p></div>
+    <div class="card"><h3><span class="en">GOVERNANCE</span>治理与审批</h3><p>写操作过审批升级协议（拒绝→指引→原样重试→人工确认）；对外发消息必经草稿闸门；命令策略三层防御；全量审计留痕。</p></div>
+    <div class="card"><h3><span class="en">CHANNELS</span>真实渠道触达</h3><p>WhatsApp Business / Telegram 直发买手（凭据自配）；mail 草稿闸门；找客户闭环：挖掘线索 → 生成触达文案 → 人工确认 → 发出 → 留痕。</p></div>
+    <div class="card"><h3><span class="en">RUNTIME</span>持久化内核</h3><p>SQLite 先落盘再执行 · 重启续跑 · requestId 幂等 · 任务队列（6 态/cron/补跑/失败隔离）· Goal 轮次目标。</p></div>
+    <div class="card"><h3><span class="en">MARKET</span>插件与技能市场</h3><p>市场目录浏览 → 授权激活（license key）→ 安装即用；第三方 DSH 形状插件兼容桥接；卖方发 key 工具齐备。</p></div>
+  </div>
+
+  <div class="dl" id="download">
+    <h2>⬇️ 下载 Windows 客户端（v0.6.0）</h2>
+    <a class="btn" href="https://github.com/Hdhaidong/adventure-desktop/releases/latest" target="_blank" rel="noopener">⬇️ 前往下载页（GitHub Releases）</a>
+    <a class="btn ghost" href="https://github.com/Hdhaidong/adventure-desktop" target="_blank" rel="noopener">查看源码仓</a>
+    <p class="dl-meta">安装包：<code>Adventure-Agent-Desktop-Setup-x.x.x.exe</code>（未签名，首次运行选「仍要运行」）· 便携版：<code>win-unpacked</code> 目录</p>
+    <ol class="steps">
+      <li>点上方按钮 → Releases 页 → 下载最新 <b>Assets</b> 中的 Setup.exe（或 win-unpacked.zip）</li>
+      <li>运行安装（未签名提示：更多信息 → 仍要运行）</li>
+      <li>首次启动：配模型（<code>AGENT_MODEL_*</code> 环境变量，或本机装有 ollama 会自动探测）</li>
+      <li>渠道触达（可选）：设 <code>WHATSAPP_TOKEN</code>/<code>WHATSAPP_PHONE_NUMBER_ID</code> 或 <code>TELEGRAM_BOT_TOKEN</code></li>
+    </ol>
+    <div class="note">安装包由本机构建后发布到 GitHub Releases（构建命令：<code>npm run dist</code>）。若 Releases 页暂无 Assets，说明最新版构建上传中——稍候或联系我们获取。</div>
+  </div>
+
+  <h2>技术底座（透明声明）</h2>
+  <div class="grid">
+    <div class="card"><h3><span class="en">KERNEL</span>纯 pi-durable 单栈</h3><p>自研 18 个 durable native 模块 + 官方原语（SQLite 先落盘）。60 个自测套件全绿， Cordis 插件内核已移除（ADR 0002 可查）。</p></div>
+    <div class="card"><h3><span class="en">LINEAGE</span>五线吸收</h3><p>核心模式吸收自 Codex（ModelClient/Rollout/Context/execpolicy）；治理模式移植自 DSH（Goal/审批升级协议）；Gateway 语义源自 OpenClaw；三总线源自军需官规划。</p></div>
+  </div>
+</main>
+
+<footer>
+  <div>© 2026 嘉兴砥石科技 · Adventure Retail</div>
+  <div>dev 环境 · <a href="https://github.com/Hdhaidong/pi-kernel" target="_blank" rel="noopener">内核仓</a> · <a href="https://github.com/Hdhaidong/adventure-desktop" target="_blank" rel="noopener">客户端仓</a></div>
+</footer>
+</body>
+</html>

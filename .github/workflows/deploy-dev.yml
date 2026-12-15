@@ -1,0 +1,25 @@
+name: Deploy adventureretail-dev (static → Cloudflare Pages)
+
+on:
+  push:
+    branches: [dev-site]
+    paths:
+      - 'dev/**'
+      - '.github/workflows/deploy-dev.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pages-adventureretail-dev
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Pages (adventureretail-dev)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dev --project-name=adventureretail-dev --branch=main

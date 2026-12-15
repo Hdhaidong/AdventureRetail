@@ -1,9 +1,0 @@
-node_modules
-.output
-.nuxt
-dist
-.wrangler
-.npm-cache
-*.log
-
-.data/
